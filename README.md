@@ -1,21 +1,25 @@
 # IANA TLD List
 
-List of TLDs from [ICANN](https://www.icann.org/resources/pages/tlds-2012-02-25-en).
+→ The single-word TLD list is **[here](https://github.com/skyzyx/iana-tlds/raw/main/tlds.json)** ←
 
-→ The list is **[here](https://github.com/skyzyx/iana-tlds/raw/main/tlds.json)** ←
+→ The more realistic, multi-word TLD list is **[here](https://github.com/skyzyx/iana-tlds/raw/main/tlds-realistic.json)** ←
 
 ## Usage
 
-Grab the `tlds.json` file from this repo and use it however you want.
+Grab the `tlds.json` or `tlds-realistic.json` files from this repo and use it however you want.
 
-The file is re-generated weekly on Saturday at 9:41am UTC.
+* **`tlds.json`** — is a shorter list with only the very last component of a domain (e.g., `com`, `gr`, `uk`). Now includes `xn--*` versions of Punycode domains in addition to the Unicode forms.
+
+* **`tlds-realistic.json`** — is a longer list with common components of a domain (e.g., `com`, `com.gr`, `co.uk`). Now includes `xn--*` versions of Punycode domains in addition to the Unicode forms.
+
+The files are re-generated weekly on Saturday at 9:41am UTC.
 
 ## Building without Developing
 
 * Docker Engine + Docker Compose (both come with Docker Desktop)
 
 ```bash
-docker compose up
+docker compose up --build --exit-code-from builder
 ```
 
 ## Local Development
@@ -23,6 +27,7 @@ docker compose up
 * Go (run the generator)
 * wget (download the data from IANA)
 * make (facilitate simple build steps)
+* jq (validate generated lists before replacing them)
 * Node.js (for running `markdownlint`)
 
 View all available tasks:

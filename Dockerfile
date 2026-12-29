@@ -1,13 +1,8 @@
-FROM golang:1-alpine@sha256:c694a4d291a13a9f9d94933395673494fc2cc9d4777b85df3a7e70b3492d3574
+FROM golang:1.26.12-alpine@sha256:d8fb4fff81351d1107e8cf6e1e542e556dcb78bb55e70631c65813e4a4e685dd
 
-RUN apk add --no-cache make nodejs wget
-
-RUN mkdir -p /workspace
-COPY go.mod /workspace
-COPY go.sum /workspace
-COPY main.go /workspace
-COPY Makefile /workspace
+RUN apk add --no-cache jq make nodejs wget
 
 WORKDIR /workspace
+COPY go.mod go.sum tlds.go tlds-realistic.go Makefile ./
 
 ENTRYPOINT ["make", "build"]
